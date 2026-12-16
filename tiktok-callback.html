@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Moved uploader: TikTok sign-in</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;color:#111}
+code{display:block;word-break:break-all;background:#f2f2f2;padding:12px;border-radius:8px;margin:12px 0}
+button{font-size:16px;padding:10px 18px;border-radius:8px;border:0;background:#fe2c55;color:#fff;cursor:pointer}</style></head>
+<body><h1>TikTok sign-in</h1><div id="out"></div>
+<script>
+// Shows the one-time code TikTok sends back. Nothing is stored or sent anywhere by this page.
+const q = new URLSearchParams(location.search), out = document.getElementById("out");
+if (q.get("code")) {
+  out.innerHTML = '<p>Copy this code and paste it into the PowerShell window that is waiting for it. It works once, for a few minutes.</p><code id="c"></code><button id="b">Copy code</button>';
+  document.getElementById("c").textContent = q.get("code");
+  document.getElementById("b").onclick = () => navigator.clipboard.writeText(q.get("code")).then(() => document.getElementById("b").textContent = "Copied");
+} else {
+  out.textContent = q.get("error") ? "TikTok returned an error: " + q.get("error") + " " + (q.get("error_description") || "") : "No code in this link.";
+}
+</script></body></html>
